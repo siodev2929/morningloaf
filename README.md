@@ -2,7 +2,7 @@
 
 마포의 사워도우 빵집을 가정하고 만든 한 페이지 소개 사이트입니다. **가상의 가게**이고 주소·전화번호·가격은 모두 예시입니다. 예약 폼은 실제로 전송되지 않습니다.
 
-**사이트 보기: https://morningloaf.vercel.app**
+**사이트 보기: https://morningloaf-one.vercel.app**
 
 ![첫 화면](docs/fold-1280x800.jpg)
 
