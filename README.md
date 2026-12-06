@@ -1,36 +1,60 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 모닝로프 — 동네 빵집 원페이지 사이트
 
-## Getting Started
+마포의 사워도우 빵집을 가정하고 만든 한 페이지 소개 사이트입니다. **가상의 가게**이고 주소·전화번호·가격은 모두 예시입니다. 예약 폼은 실제로 전송되지 않습니다.
 
-First, run the development server:
+![첫 화면](docs/fold-1280x800.jpg)
+
+## 무엇을 풀었나
+
+빵집 손님이 사이트에서 하려는 일은 세 가지입니다. 지금 가면 빵이 있는지, 어떻게 가는지, 미리 빼 둘 수 있는지. 페이지를 이 세 가지에 맞춰 짰습니다.
+
+- **빵 나오는 시간표가 곧 메뉴판입니다.** 07:30, 11:00, 15:00 세 번 굽고, 접속한 시각(서울 기준)에 따라 "나왔어요"와 "다음"이 바뀝니다. 월요일 휴무도 반영합니다.
+- **빵 예약 폼.** 전날 오후 6시 마감, 휴무일 선택 불가, 19개까지. 칸마다 오류를 바로 알려 주고, 고치면 바로 사라집니다.
+- **오시는 길.** 약도, 주소 복사, 전화 걸기. 20개 이상 단체 주문은 폼 대신 전화로 안내합니다.
+
+| 08:10 | 11:30 | 15:20 |
+|---|---|---|
+| ![08:10](docs/time-0810.jpg) | ![11:30](docs/time-1130.jpg) | ![15:20](docs/time-1520.jpg) |
+
+| 모바일 첫 화면 | 빵 예약 |
+|---|---|
+| <img src="docs/fold-390x844.jpg" width="260" alt="모바일 첫 화면"> | ![빵 예약](docs/reserve-1440.jpg) |
+
+## 구성
+
+히어로 → 소개 → 빵 나오는 시간 → 빵 예약 → 오시는 길 → 푸터. 헤더는 화면 위에 고정되고, 맨 위에서는 사진 위에 투명하게, 내려가면 먹색 띠로 바뀝니다.
+
+## 사용 기술
+
+- Next.js 16 (App Router), React 19, TypeScript. 페이지 전체가 정적으로 미리 만들어집니다.
+- CSS는 프레임워크 없이 직접 작성했습니다. 색·글자 크기·간격은 `src/app/tokens.css`의 변수(OKLCH)로만 씁니다.
+- 서체: 고운바탕(제목), Pretendard(본문).
+- 반응형: 1440 / 768 / 390 폭에서 확인.
+- 접근성: 본문 건너뛰기 링크, 키보드 포커스 표시, 칸별 오류 안내, 동작 줄이기 설정 반영, 사진 위 글자 대비 4.5:1 이상(모바일 워드마크는 큰 글자 기준 3:1 이상).
+- 스크립트가 꺼져 있어도 내용은 모두 보입니다.
+- Bakery 구조화 데이터 포함. 가상 업체라 검색 수집은 막아 두었습니다(`robots: noindex`).
+
+| 파일 | 역할 |
+|---|---|
+| `src/app/page.tsx` | 페이지 본문, 시간표·출처 데이터 |
+| `src/app/bake.tsx` | 시각에 따른 시간표 상태 |
+| `src/app/reserve-form.tsx`, `reserve-rules.ts` | 예약 폼과 검증 규칙 |
+| `src/app/nav-state.tsx` | 고정 헤더 상태 |
+| `src/app/tokens.css`, `site.css`, `base.css` | 디자인 변수와 스타일 |
+
+## 실행
+
+```bash
+npm install
+```
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+배포할 때는 환경 변수 `SITE_URL`에 사이트 주소를 넣습니다.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 제작
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- 기간: 2026년 12월 4일 ~ 7일
+- 사진: Wikimedia Commons의 자유 이용 사진. 작가와 라이선스는 페이지 맨 아래에 적었습니다.

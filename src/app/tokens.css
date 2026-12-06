@@ -1,0 +1,32 @@
+:root {
+  --space-3xs: 2px; --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px; --space-3xl: 96px; --space-4xl: 144px;
+  --text-xs: 0.8125rem; --text-sm: 0.875rem; --text-md: 1rem; --text-lg: 1.25rem; --text-xl: 1.5625rem; --text-2xl: 1.953rem; --text-3xl: 2.441rem;
+  --text-display-s: clamp(2.25rem, 4vw + 0.5rem, 3.75rem); --text-display: clamp(2.75rem, 5vw + 1rem, 5.25rem);
+  --text-section: clamp(2rem, 2.5vw + 1rem, 3.5rem); --text-title: clamp(1.25rem, 0.75vw + 0.875rem, 1.625rem); --text-lead: clamp(1.125rem, 0.35vw + 1rem, 1.375rem);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1); --ease-in: cubic-bezier(0.7, 0, 0.84, 0); --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms; --dur-short: 220ms; --dur-long: 420ms;
+  --color-error: oklch(52% 0.19 27); --color-success: oklch(50% 0.12 150);
+  --container: 1440px; --gutter: 64px; --gap-columns: 32px; --section-gap-s: 120px; --section-gap: 144px; --section-gap-l: 176px;
+  --z-base: 1; --z-raised: 10; --z-dropdown: 100; --z-sticky: 200; --z-sticky-nav: 300; --z-modal: 400; --z-toast: 500; --z-tooltip: 600;
+  --color-paper: oklch(96.5% 0.006 90); --color-paper-2: oklch(93% 0.008 88); --color-paper-3: oklch(88.5% 0.011 85);
+  --color-ink: oklch(20% 0.012 65); --color-ink-2: oklch(33% 0.013 65); --color-muted: oklch(47% 0.013 70);
+  --color-rule: oklch(84% 0.01 85);
+  --color-accent: oklch(55% 0.135 50); --color-accent-ink: oklch(98% 0.005 90); --color-focus: oklch(50% 0.15 48);
+  --color-night: oklch(20% 0.012 65); --color-night-2: oklch(25.5% 0.014 62);
+  --color-on-night: oklch(95% 0.008 88); --color-on-night-2: oklch(78% 0.012 85);
+  --color-crust: oklch(76% 0.115 68); --color-focus-night: oklch(95% 0.008 88);
+  --scrim-strong: color-mix(in oklab, var(--color-night) 86%, transparent); --scrim-mid: color-mix(in oklab, var(--color-night) 55%, transparent);
+  --scrim-faint: color-mix(in oklab, var(--color-night) 5%, transparent); --scrim-low: color-mix(in oklab, var(--color-night) 78%, transparent); --scrim-none: color-mix(in oklab, var(--color-night) 0%, transparent);
+  --font-display: var(--font-gowun), "Gowun Batang", ui-serif, serif; --font-body: "Pretendard Variable", Pretendard, ui-sans-serif, system-ui, sans-serif; --font-outlier: var(--font-body);
+  --text-body: 1.0625rem; --text-hero: clamp(2rem, 4.2vw + 1rem, 4.75rem); --text-time: clamp(3rem, 7vw, 6.5rem); --text-wordmark: clamp(4rem, 16vw, 14rem);
+  --leading-display: 1.18; --leading-body: 1.65;
+  --radius-card: 2px; --radius-input: 2px; --radius-pill: 999px; --rule-hair: 1px; --shadow-card: none;
+  --tracking-display: -0.04em;
+  --text-name: 1.75rem; --text-name-s: 1.375rem; --text-value: 1.375rem; --leading-intro: 1.7; --measure-intro: 30em;
+  --space-intro-photo: 48px; --space-order: 64px; --hero-link-gap: 28px; --underline-offset-hero: 6px;
+  --hero-h: min(100svh, 880px); --hero-h-mobile: min(100svh, 900px);
+  --scrim-60: color-mix(in oklab, var(--color-night) 60%, transparent);
+  --field-h: 52px; --field-gap-row: 20px; --field-gap-col: 24px; --space-error: 6px; --check-size: 20px; --space-notes: 8px;
+  --nav-h-top: 88px; --nav-h: 60px; --nav-pad-end: 8px; --color-nav-rule: color-mix(in oklab, var(--color-on-night) 12%, transparent);
+  --scrim-deep: color-mix(in oklab, var(--color-night) 90%, transparent); --scrim-70: color-mix(in oklab, var(--color-night) 70%, transparent);
+}
